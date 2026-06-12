@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Mensitieri — Links</title>
+<meta name="description" content="Leonardo Mensitieri · Investimentos e Tecnologia — links para GitHub e portfólio.">
+<link rel="icon" type="image/png" href="assets/lm-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #02162A;
+    --blue: #0A4F95;
+    --bg: #F9F9F9;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .watermark {
+    position: fixed;
+    right: -60px;
+    bottom: -40px;
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 700;
+    font-size: clamp(280px, 40vw, 520px);
+    line-height: 1;
+    color: rgba(2, 22, 42, 0.035);
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    padding: 64px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .mark {
+    width: 92px;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(2, 22, 42, 0.22);
+    animation: rise .7s ease both;
+  }
+  h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 27px;
+    color: var(--navy);
+    margin: 28px 0 0;
+    text-align: center;
+    animation: rise .7s ease .08s both;
+  }
+  h1 em { font-style: italic; font-weight: 700; }
+  .tagline {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 12px 0 0;
+    text-align: center;
+    animation: rise .7s ease .16s both;
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: var(--navy);
+    opacity: 0.25;
+    margin: 28px 0;
+    animation: rise .7s ease .22s both;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(2, 22, 42, 0.18);
+    transition: transform .18s ease, box-shadow .18s ease;
+    animation: rise .7s ease .3s both;
+  }
+  .link:nth-child(2) { animation-delay: .38s; }
+  a.link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(2, 22, 42, 0.28);
+  }
+  a.link:active { transform: translateY(0); }
+  .link.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .link .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    flex-shrink: 0;
+  }
+  .link .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  .link .label {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+  .link .sub {
+    font-weight: 400;
+    font-size: 12px;
+    color: #9DB3CC;
+  }
+  .link .arrow { flex-shrink: 0; }
+  footer {
+    margin-top: auto;
+    padding-top: 48px;
+    font-size: 11px;
+    color: rgba(2, 22, 42, 0.4);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mark, h1, .tagline, .divider, .link { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true">LM</div>
+<main>
+  <img class="mark" src="assets/lm-mark.png" alt="Logo LM — Leonardo Mensitieri"></img>
+  <h1>Leonardo <em>Mensitieri</em></h1>
+  <p class="tagline">Investimentos e Tecnologia</p>
+  <div class="divider"></div>
+
+  <nav class="links" aria-label="Links">
+    <a class="link" href="https://github.com/leonardomensitieri?tab=repositories" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+        </svg>
+      </span>
+      <span class="text">
+        <span class="label">GitHub</span>
+        <span class="sub">Meus repositórios e projetos</span>
+      </span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FA8D6" stroke-width="2" aria-hidden="true">
+        <path d="M7 17 17 7M9 7h8v8"></path>
+      </svg>
+    </a>
+
+    <div class="link disabled">
+      <span class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </span>
+      <span class="text">
+        <span class="label">Portfólio</span>
+        <span class="sub">Em breve</span>
+      </span>
+    </div>
+  </nav>
+
+  <footer>© 2026 Leonardo Mensitieri</footer>
+</main>
+</body>
+</html>
