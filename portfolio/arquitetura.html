@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arquitetura do Roteiro — Leonardo Mensitieri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#02162A;
+  --blue:#0A4F95;
+  --blue-soft:#2c79c9;
+  --sky:#7fb0e6;
+  --gold:#b07c14;
+  --gold-bg:rgba(255,211,107,.16);
+  --off:#F9F9F9;
+  --ink:#02162A;
+  --muted:#5b6b7d;
+  --line:rgba(2,22,42,.35);
+  --line-soft:rgba(2,22,42,.16);
+  --display:'Libre Baskerville',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'Courier Prime','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--off);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 32px;transition:background .35s,box-shadow .35s}
+.nav.scrolled{background:rgba(249,249,249,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(2,22,42,.1)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;color:#fff;transition:color .35s}
+.nav.scrolled .brand{color:var(--ink)}
+.brand .mark{width:34px;height:34px;border-radius:9px;flex:none;object-fit:contain;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.35);transition:box-shadow .35s}
+.nav.scrolled .brand .mark{box-shadow:0 0 0 1px rgba(2,22,42,.10),0 4px 12px rgba(2,22,42,.16)}
+.brand .name{font-size:15px}
+.brand .name small{display:block;font-family:var(--body);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.82);padding:9px 13px;border-radius:9px;transition:color .25s,background .25s}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav.scrolled .nav-links a:hover{color:var(--ink);background:rgba(2,22,42,.05)}
+.nav-links a.cta{background:var(--blue);color:#fff;font-weight:600}
+.nav-links a.cta:hover{background:var(--blue-soft);color:#fff}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;color:#fff;padding:150px 0 70px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(1100px 560px at 80% -10%, rgba(10,79,149,.45), transparent 60%),
+    linear-gradient(180deg,#02162A 0%, #03182d 70%, #02162A 100%);
+}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9cc2ec;margin-bottom:18px}
+.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(30px,4.6vw,54px);line-height:1.06;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--sky)}
+.hero .lead{margin:18px auto 0;max-width:620px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.72);text-wrap:pretty}
+.hero .lead b{color:#fff;font-weight:600}
+
+/* ---------- DIAGRAM ---------- */
+.diagram-band{padding:64px 0 30px}
+.diagram{display:grid;gap:0;max-width:1100px;margin:0 auto}
+
+/* group container */
+.grp{
+  border:1.5px dashed var(--line-soft);border-radius:16px;
+  padding:46px 26px 26px;position:relative;background:#fff;
+}
+.grp .glabel{
+  position:absolute;top:16px;left:24px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a99a8;
+}
+.grp .glabel b{color:var(--blue);font-weight:700}
+.grp .gsub{position:absolute;top:16px;right:24px;font-size:11.5px;color:#9aa7b4;font-style:italic}
+
+/* generic box */
+.bx{
+  border:1.5px solid var(--line);border-radius:10px;background:#fff;
+  padding:13px 16px;text-align:center;position:relative;cursor:pointer;
+  transition:border-color .2s, box-shadow .2s, background .2s, transform .2s;
+  display:flex;flex-direction:column;align-items:center;
+}
+.bx .bs{margin-bottom:8px}
+
+.bx:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(2,22,42,.25)}
+.bx .bt{font-weight:700;font-size:13.5px;letter-spacing:-.01em;line-height:1.25}
+.bx .bs{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.bx .chip{
+  display:inline-block;margin-top:auto;
+  font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.02em;
+  color:var(--gold);background:var(--gold-bg);
+  border:1px solid rgba(176,124,20,.3);border-radius:6px;padding:2px 8px;
+  white-space:nowrap;
+}
+.bx.hl{border-color:var(--blue);background:rgba(10,79,149,.06);box-shadow:0 0 0 3px rgba(10,79,149,.12)}
+
+/* sources row */
+.row-src{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.row-src .bx .bt{font-size:12.5px}
+
+/* hub */
+.hub{display:grid;justify-items:center}
+.hub .bx{
+  background:var(--navy);border-color:var(--navy);color:#fff;cursor:default;
+  padding:16px 34px;min-width:340px;
+}
+.hub .bx:hover{transform:none;box-shadow:0 14px 30px -12px rgba(2,22,42,.45)}
+.hub .bt{font-family:var(--display);font-size:16px}
+.hub .bs{color:rgba(255,255,255,.65)}
+
+/* spine */
+.spine{display:flex;align-items:stretch;gap:0}
+.sp{
+  flex:1;border:1.5px solid var(--line);border-radius:10px;background:#fff;
+  padding:12px 6px 10px;text-align:center;position:relative;cursor:pointer;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+  display:grid;gap:4px;align-content:start;
+}
+.sp:hover,.sp.hl{border-color:var(--blue);background:rgba(10,79,149,.05);box-shadow:0 0 0 3px rgba(10,79,149,.10)}
+.sp .n{font-family:var(--display);font-weight:700;font-size:16px;color:var(--blue)}
+.sp .l{font-size:11px;font-weight:600;line-height:1.2}
+.sp .f{font-size:9.5px;color:var(--muted);font-style:italic;line-height:1.25}
+.sp .tw{margin:5px auto 0;width:70%;height:4px;border-radius:99px;background:rgba(2,22,42,.08);overflow:hidden}
+.sp .tw i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
+.sp.peak .n{color:#fff;background:var(--blue);border-radius:6px;padding:0 6px;justify-self:center}
+.sp .cutflag{
+  position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);
+  font-size:9px;font-weight:700;letter-spacing:.08em;color:#8a99a8;white-space:nowrap;
+}
+.sp-ar{flex:none;width:18px;display:grid;place-items:center;color:rgba(2,22,42,.35)}
+.sp-ar svg{width:14px;height:14px}
+.spine-note{margin-top:30px;text-align:center;font-size:11.5px;color:#9aa7b4;font-style:italic}
+
+/* mechanisms */
+.row-mech{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.row-mech .bx{border-style:dashed;border-color:rgba(176,124,20,.45);background:#fffdf6}
+.row-mech .bx:hover,.row-mech .bx.hl{border-color:var(--gold);background:#fff9e8;box-shadow:0 0 0 3px rgba(176,124,20,.12)}
+.row-mech .bt{font-size:12.5px}
+
+/* outputs */
+.row-out{display:grid;grid-template-columns:1.2fr 1fr auto 1fr;gap:14px;align-items:stretch}
+.bx.video{background:var(--blue);border-color:var(--blue);color:#fff}
+.bx.video .bs{color:rgba(255,255,255,.75)}
+.bx.video .chip{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.bx.video:hover{background:var(--blue-soft)}
+.bx.ghost{border-style:dotted;border-color:rgba(2,22,42,.4);background:rgba(2,22,42,.02)}
+.out-ar{display:grid;place-items:center;color:rgba(2,22,42,.4);padding:0 2px}
+.out-ar svg{width:20px;height:20px}
+
+/* ---------- CONNECTORS ---------- */
+.conv{position:relative;height:48px}
+.conv .bar{position:absolute;top:14px;left:10%;right:10%;border-top:1.5px solid var(--line-soft)}
+.conv .stub{position:absolute;top:0;height:14px;border-left:1.5px solid var(--line-soft)}
+.conv .down{position:absolute;top:14px;bottom:0;left:50%;border-left:1.5px solid var(--line)}
+.conv .down::after{content:"";position:absolute;bottom:0;left:-5px;border:4.5px solid transparent;border-top:6.5px solid var(--ink)}
+.conv.up .bar{top:auto;bottom:14px}
+.conv.up .stub{top:auto;bottom:0;height:14px}
+.conv.up .down{top:0;bottom:14px}
+.conv .clabel{
+  position:absolute;top:50%;left:50%;transform:translate(14px,-58%);
+  font-size:10.5px;color:#9aa7b4;font-style:italic;white-space:nowrap;
+}
+.conv1 .stub:nth-child(2){left:10%}
+.conv1 .stub:nth-child(3){left:30%}
+.conv1 .stub:nth-child(4){left:50%}
+.conv1 .stub:nth-child(5){left:70%}
+.conv1 .stub:nth-child(6){left:90%}
+.simple-down{position:relative;height:40px}
+.simple-down::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1.5px solid var(--line)}
+.simple-down::after{content:"";position:absolute;bottom:0;left:calc(50% - 5px);border:4.5px solid transparent;border-top:6.5px solid var(--ink)}
+.simple-down .clabel{position:absolute;top:50%;left:50%;transform:translate(14px,-58%);font-size:10.5px;color:#9aa7b4;font-style:italic;white-space:nowrap}
+
+/* dotted cut connector from spine block 06 to leviata */
+.cutpath{position:absolute;border-left:1.5px dotted rgba(2,22,42,.45);pointer-events:none;z-index:2}
+.cutpath::after{content:"";position:absolute;bottom:0;left:-5px;border:4.5px solid transparent;border-top:6.5px solid rgba(2,22,42,.55)}
+
+/* ---------- PANEL (floating) ---------- */
+.panel{
+  position:fixed;left:50%;bottom:18px;transform:translate(-50%,12px);
+  width:min(860px,calc(100vw - 36px));z-index:60;
+  border:1px solid var(--blue);border-radius:14px;background:#fff;
+  padding:16px 22px;display:flex;gap:16px;align-items:flex-start;
+  box-shadow:0 18px 50px -12px rgba(2,22,42,.4);
+  opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+}
+.panel.active{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.panel .pclose{
+  position:absolute;top:10px;right:12px;border:none;background:none;cursor:pointer;
+  font-size:16px;line-height:1;color:#9aa7b4;padding:4px;
+}
+.panel .pclose:hover{color:var(--ink)}
+.panel .pk{flex:none;font-family:var(--display);font-weight:700;font-size:19px;color:var(--blue);min-width:30px;line-height:1.25}
+.panel h3{font-family:var(--display);font-weight:700;font-size:15.5px;margin-bottom:3px;padding-right:20px}
+.panel p{font-size:13.5px;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.hint-line{margin:24px auto 0;text-align:center;font-size:12.5px;color:#9aa7b4;font-style:italic}
+
+/* legend */
+.legend{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:22px 0 0;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.sw.s1{border:1.5px solid var(--line);background:#fff}
+.sw.s2{background:var(--navy)}
+.sw.s3{border:1.5px dashed rgba(176,124,20,.6);background:#fffdf6}
+.sw.s4{border:1.5px dotted rgba(2,22,42,.5);background:rgba(2,22,42,.02)}
+
+/* ---------- FOOT ---------- */
+.footcta{padding:80px 0 60px;text-align:center}
+.footcta h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,38px);letter-spacing:-.012em;line-height:1.12;margin-bottom:26px;text-wrap:balance}
+.footcta h2 em{font-style:italic;font-weight:400;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:14px 22px;border-radius:12px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:#061f3a}
+.btn-outline{border-color:rgba(2,22,42,.15);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--navy)}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid rgba(2,22,42,.1);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:920px){
+  .row-src{grid-template-columns:repeat(2,1fr)}
+  .row-src .bx:last-child{grid-column:1/-1}
+  .row-mech{grid-template-columns:repeat(2,1fr)}
+  .row-mech .bx:last-child{grid-column:1/-1}
+  .spine{flex-wrap:wrap;gap:10px}
+  .sp{flex:1 1 28%}
+  .sp-ar{display:none}
+  .conv .bar,.conv .stub{display:none}
+  .row-out{grid-template-columns:1fr}
+  .out-ar{transform:rotate(90deg);padding:2px 0}
+  .cutpath{display:none}
+  .sp .cutflag{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav{padding:13px 18px}
+  .nav-links a:not(.cta){display:none}
+  .hero{padding:120px 0 50px}
+  .grp{padding:42px 14px 18px}
+  .sp{flex:1 1 44%}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="brand">
+    <img class="mark" src="assets/logo-badge.png" alt="Logo Leonardo Mensitieri" />
+    <span class="name">Leonardo Mensitieri<small>Tecnologia &amp; Investimentos</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="anatomia.html">← Case</a>
+    <a href="roteiro.html">Ler o roteiro</a>
+    <a href="https://www.youtube.com/watch?v=TD2jjan7Ye4" target="_blank" rel="noopener" class="cta">Assistir ao vídeo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Case principal · Arquitetura narrativa</span>
+    <h1>A arquitetura <em>do roteiro.</em></h1>
+    <p class="lead">O sistema por trás de <b>"O maior esquema de pirâmide da HISTÓRIA!"</b>, de cima para baixo: as fontes viram um roteiro de 33 páginas, o roteiro vira uma sequência de 9 blocos, mecanismos seguram o espectador, e tudo termina em duas saídas. <b>Toque em qualquer caixa</b> para entender o papel dela.</p>
+  </div>
+</header>
+
+<main>
+  <section class="diagram-band">
+    <div class="wrap">
+      <div class="diagram" id="diagram">
+
+        <!-- MATÉRIA-PRIMA -->
+        <div class="grp">
+          <span class="glabel"><b>1</b> · MATÉRIA-PRIMA</span>
+          <span class="gsub">de onde o roteiro vem</span>
+          <div class="row-src">
+            <div class="bx" data-id="s1" data-t="Reportagens & arquivo" data-d="Telejornais, entrevistas (Barsi, Renato 38), o colapso do Lehman em 2008. Vozes reais que abrem o vídeo em conflito — alimentam os blocos 01 e 05.">
+              <div class="bt">Reportagens &amp; arquivo</div>
+              <div class="bs">telejornais · entrevistas</div>
+              <span class="chip">→ 01 · 05</span>
+            </div>
+            <div class="bx" data-id="s2" data-t="Dados oficiais" data-d="IBGE, BCB, Tesouro: pirâmide demográfica, taxa de fecundidade 1,94, dívida/PIB. Os números de fonte primária da Catarse e da Simulação.">
+              <div class="bt">Dados oficiais</div>
+              <div class="bs">IBGE · BCB · Tesouro</div>
+              <span class="chip">→ 07 · 08</span>
+            </div>
+            <div class="bx" data-id="s3" data-t="Filosofia & economia" data-d="Platão (Giges), Hume, Hayek, Ammous, Vieira — a base intelectual que vira argumento acessível e alimenta a sequência do Leviatã.">
+              <div class="bt">Filosofia &amp; economia</div>
+              <div class="bs">Platão · Hume · Hayek</div>
+              <span class="chip">→ 04 · corte</span>
+            </div>
+            <div class="bx" data-id="s4" data-t="Livro estudado" data-d="&quot;Em Nome do Povo&quot; — estudado e adaptado à voz do canal, nunca copiado. Gráficos recriados com dados de fonte primária.">
+              <div class="bt">"Em Nome do Povo"</div>
+              <div class="bs">livro · estudo dirigido</div>
+              <span class="chip">→ corte</span>
+            </div>
+            <div class="bx" data-id="s5" data-t="Formato de referência" data-d="O web-documentário investigativo (James Jani) como padrão estético: cold open, filtros de imagem, ritmo de montagem.">
+              <div class="bt">Formato web-doc</div>
+              <div class="bs">referência estética</div>
+              <span class="chip">→ 01</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- converge arrows -->
+        <div class="conv conv1">
+          <span class="bar"></span>
+          <span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span><span class="stub"></span>
+          <span class="down"></span>
+          <span class="clabel">pesquisa → escrita</span>
+        </div>
+
+        <!-- HUB -->
+        <div class="hub">
+          <div class="bx" data-id="hub" data-t="O roteiro" data-d="33 páginas em formato cinematográfico: cabeçalhos de cena, montagens, V.O., cartelas e inserts com timecode. Tudo o que entra na tela nasce aqui.">
+            <div class="bt">O ROTEIRO — 33 páginas</div>
+            <div class="bs">formato cinematográfico · escrito e dirigido por mim</div>
+          </div>
+        </div>
+
+        <div class="simple-down"><span class="clabel">a escrita vira sequência</span></div>
+
+        <!-- ESPINHA -->
+        <div class="grp" style="padding-bottom:34px">
+          <span class="glabel"><b>2</b> · A ESPINHA NARRATIVA</span>
+          <span class="gsub">9 blocos em sequência · barra = tensão emocional</span>
+          <div class="spine" id="spine"></div>
+          <div class="spine-note">os vales (04, 06) são respiros deliberados para ensinar — o pico (07) é a virada que dá sentido ao título</div>
+        </div>
+
+        <div class="simple-down"><span class="clabel">o que segura o espectador entre os blocos</span></div>
+
+        <!-- MECANISMOS -->
+        <div class="grp" style="background:#fffefa">
+          <span class="glabel"><b>3</b> · MECANISMOS DE RETENÇÃO</span>
+          <span class="gsub">conexões fora da sequência</span>
+          <div class="row-mech">
+            <div class="bx" data-id="m1" data-t="Pergunta aberta" data-d="O &quot;Por quê?&quot; do bloco 02 só é respondido na Catarse (07). Vinte minutos de retenção por dívida de resposta." data-hl="b2,b7">
+              <div class="bt">Pergunta aberta</div>
+              <div class="bs">dívida de resposta</div>
+              <span class="chip">02 → 07</span>
+            </div>
+            <div class="bx" data-id="m2" data-t="Loop Satoshi" data-d="Mistério plantado no bloco 03 e nunca fechado — curiosidade que atravessa o vídeo inteiro." data-hl="b3,b9">
+              <div class="bt">Loop Satoshi</div>
+              <div class="bs">mistério sem fim</div>
+              <span class="chip">03 → fim</span>
+            </div>
+            <div class="bx" data-id="m3" data-t="Metáfora visual" data-d="Blockchain virou estrada infinita; proof of work virou semáforo. Nenhum conceito entra sem uma imagem que qualquer pessoa enxerga." data-hl="b6">
+              <div class="bt">Metáfora visual</div>
+              <div class="bs">complexo → imagem</div>
+              <span class="chip">06</span>
+            </div>
+            <div class="bx" data-id="m4" data-t="Copy de conversão" data-d="R$ 951,63/mês virando R$ 3.234.391,49 — número específico tem autoridade que adjetivo nenhum tem." data-hl="b8">
+              <div class="bt">Copy de conversão</div>
+              <div class="bs">números exatos</div>
+              <span class="chip">08</span>
+            </div>
+            <div class="bx" data-id="m5" data-t="Payoff do título" data-d="O título acusa o Bitcoin; a Catarse revela o verdadeiro esquema de pirâmide: a previdência. Promessa cumprida — não clickbait." data-hl="b1,b7">
+              <div class="bt">Payoff do título</div>
+              <div class="bs">promessa cumprida</div>
+              <span class="chip">01 ↔ 07</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="simple-down"><span class="clabel">o que o roteiro gera</span></div>
+
+        <!-- SAÍDAS -->
+        <div class="grp">
+          <span class="glabel"><b>4</b> · SAÍDAS</span>
+          <span class="gsub">nada se perde</span>
+          <div class="row-out">
+            <a class="bx video" href="https://www.youtube.com/watch?v=TD2jjan7Ye4" target="_blank" rel="noopener" data-id="o1" data-t="O vídeo final" data-d="As 33 páginas viram o vídeo mais visto do canal. Clique para assistir — é a prova do sistema.">
+              <div class="bt">▶ O VÍDEO</div>
+              <div class="bs">o mais visto do canal · assistir no YouTube</div>
+              <span class="chip">recebe 01 → 09</span>
+            </a>
+            <div class="bx ghost" data-id="o2" data-t="O corte: &quot;O Leviatã&quot;" data-d="15 páginas removidas da versão final por duração e custo — consolidadas em apêndice com mapa de reaproveitamento peça por peça.">
+              <div class="bt">⌦ Corte: "O Leviatã"</div>
+              <div class="bs">15 págs → apêndice</div>
+              <span class="chip">sai do 06</span>
+            </div>
+            <div class="out-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"><path d="M4 12h15M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+            <div class="bx ghost" data-id="o3" data-t="Pipeline de conteúdo" data-d="O corte vira estratégia: 1 peça-âncora standalone (12–15 min) e 9 shorts com ganchos prontos para produção.">
+              <div class="bt">Peça-âncora + 9 shorts</div>
+              <div class="bs">pipeline pronto p/ produção</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="legend">
+        <span><i class="sw s1"></i>fonte / bloco</span>
+        <span><i class="sw s2"></i>o roteiro</span>
+        <span><i class="sw s3"></i>mecanismo de retenção</span>
+        <span><i class="sw s4"></i>corte reaproveitado</span>
+      </div>
+
+      <p class="hint-line">Toque em qualquer caixa do diagrama — a explicação aparece na base da tela.</p>
+
+      <div class="panel" id="panel">
+        <button class="pclose" id="panelClose" aria-label="Fechar">×</button>
+        <span class="pk" id="panelK"></span>
+        <div id="panelBody">
+          <h3 id="panelT"></h3>
+          <p id="panelP"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="footcta">
+    <div class="wrap">
+      <h2>Viu a planta. <em>Agora veja a obra.</em></h2>
+      <div class="actions">
+        <a href="roteiro.html" class="btn btn-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px"><path d="M4 19.5V6a2 2 0 0 1 2-2h11l3 3v12.5M4 19.5h16" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Ler o roteiro completo
+        </a>
+        <a href="https://www.youtube.com/watch?v=TD2jjan7Ye4" target="_blank" rel="noopener" class="btn btn-outline">Assistir ao vídeo</a>
+        <a href="anatomia.html" class="btn btn-outline">← Voltar ao case</a>
+      </div>
+    </div>
+    <footer style="margin-top:70px">© <span id="year"></span> · Roteiro, edição &amp; direção por Leonardo Mensitieri</footer>
+  </section>
+</main>
+
+<script>
+/* ---------- espinha ---------- */
+const SPINE = [
+  {id:'b1', n:'01', l:'Cold open',  f:'vozes em guerra', t:70, d:'Seis clipes de arquivo alternam euforia e desprezo. Nenhum narrador — o conflito abre o vídeo sozinho.'},
+  {id:'b2', n:'02', l:'Cartelas',   f:'"por quê?"',      t:86, d:'Tela preta, números crus, e a pergunta que o vídeo inteiro promete responder: "Por quê?"'},
+  {id:'b3', n:'03', l:'Satoshi',    f:'mistério',        t:62, d:'US$ 100 bilhões, identidade desconhecida. Plantado cedo, resolvido nunca — de propósito.'},
+  {id:'b4', n:'04', l:'Dinheiro',   f:'respiro',         t:42, d:'Escambo → ouro → fiat. O primeiro respiro do vídeo: fundamento disfarçado de storytelling.'},
+  {id:'b5', n:'05', l:'2008',       f:'a crise',         t:58, d:'O movimento cypherpunk e a crise que provou que ele tinha razão. O whitepaper surge no caos.'},
+  {id:'b6', n:'06', l:'Estrada',    f:'metáfora',        t:46, d:'Blockchain sem jargão: rodovia, correntes, semáforos. Desacelera para ensinar — segundo respiro. (É daqui que sai o corte do Leviatã.)', cut:true},
+  {id:'b7', n:'07', l:'Catarse',    f:'a virada',        t:96, d:'O assunto vira sem aviso: do Bitcoin para a previdência. O título finalmente faz sentido — pico do vídeo.', peak:true},
+  {id:'b8', n:'08', l:'Simulação',  f:'números',         t:82, d:'R$ 951,63/mês no INSS vs. R$ 3,2 milhões investindo. A revolta vira decisão.'},
+  {id:'b9', n:'09', l:'CTA',        f:'ação',            t:74, d:'Só resta a voz: "Você está acordando agora." Uma única chamada para ação — sem dispersão.'},
+];
+const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const spine = document.getElementById('spine');
+spine.innerHTML = SPINE.map((b,i)=>`
+  ${i>0?`<span class="sp-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M13 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>`:''}
+  <div class="sp${b.peak?' peak':''}" data-id="${b.id}" data-t="${esc(b.n+' · '+b.l)}" data-d="${esc(b.d)}">
+    <span class="n">${b.n}</span>
+    <span class="l">${b.l}</span>
+    <span class="f">${b.f}</span>
+    <span class="tw"><i style="width:${b.t}%"></i></span>
+    ${b.cut?'<span class="cutflag">⌦ corte sai daqui</span>':''}
+  </div>`).join('');
+
+/* ---------- panel + highlight ---------- */
+const panel=document.getElementById('panel'),
+      panelK=document.getElementById('panelK'), panelBody=document.getElementById('panelBody'),
+      panelT=document.getElementById('panelT'), panelP=document.getElementById('panelP');
+let locked=null;
+function show(el){
+  document.querySelectorAll('.bx.hl,.sp.hl').forEach(x=>x.classList.remove('hl'));
+  if(!el){ panel.classList.remove('active'); return; }
+  (el.dataset.hl||'').split(',').filter(Boolean).forEach(id=>{
+    const t=document.querySelector(`[data-id="${id}"]`); if(t) t.classList.add('hl');
+  });
+  panel.classList.add('active');
+  panelK.textContent = el.querySelector('.n')?.textContent || '·';
+  panelT.textContent = el.dataset.t;
+  panelP.textContent = el.dataset.d;
+}
+const diagram=document.getElementById('diagram');
+diagram.addEventListener('pointerover',e=>{
+  const el=e.target.closest('[data-d]');
+  if(el && !locked && matchMedia('(hover:hover)').matches) show(el);
+});
+diagram.addEventListener('pointerout',e=>{
+  if(!locked && !e.relatedTarget?.closest?.('[data-d]') && matchMedia('(hover:hover)').matches) show(null);
+});
+diagram.addEventListener('click',e=>{
+  const el=e.target.closest('[data-d]');
+  if(el){ locked = (locked===el)?null:el; show(locked||el); }
+  else { locked=null; show(null); }
+});
+document.getElementById('panelClose').addEventListener('click',()=>{locked=null;show(null);});
+
+/* ---------- misc ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

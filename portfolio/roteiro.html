@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roteiro Completo — Leonardo Mensitieri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#02162A;
+  --blue:#0A4F95;
+  --sky:#7fb0e6;
+  --chrome-h:64px;
+  --footer-h:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1100px 560px at 80% -10%, rgba(10,79,149,.4), transparent 60%),
+    radial-gradient(800px 480px at 8% 115%, rgba(10,79,149,.18), transparent 55%),
+    linear-gradient(180deg,#02162A 0%, #03182d 60%, #02162A 100%);
+}
+a{color:inherit;text-decoration:none}
+
+/* ---------- TOP CHROME ---------- */
+.chrome{
+  position:fixed;top:0;left:0;right:0;height:var(--chrome-h);z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 22px;
+  background:rgba(2,18,36,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.chrome .left{display:flex;align-items:center;gap:12px;min-width:0}
+.chrome .mark{width:30px;height:30px;border-radius:8px;flex:none;object-fit:contain}
+.chrome .t{min-width:0}
+.chrome .t .a{display:block;font-family:'Libre Baskerville',Georgia,serif;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome .t .b{display:block;font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.chrome .right{display:flex;align-items:center;gap:10px;flex:none}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:500;color:rgba(255,255,255,.85);
+  padding:9px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);cursor:pointer;transition:background .2s,border-color .2s;
+}
+.chip:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.chip svg{width:15px;height:15px;flex:none}
+.chip.primary{background:var(--blue);border-color:transparent;font-weight:600}
+.chip.primary:hover{background:#2c79c9}
+.pageno{font-variant-numeric:tabular-nums;font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.04em}
+.pageno b{color:#fff;font-weight:600}
+
+/* ---------- STAGE ---------- */
+.stage{
+  position:fixed;inset:var(--chrome-h) 0 var(--footer-h) 0;
+  display:grid;place-items:center;
+}
+.paper-wrap{position:relative;line-height:0;opacity:0;transform:translateY(10px) scale(.99);transition:opacity .35s ease,transform .35s ease}
+.paper-wrap.show{opacity:1;transform:none}
+canvas#page{
+  border-radius:4px;background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 30px 80px -12px rgba(0,0,0,.75);
+}
+/* click zones */
+.zone{
+  position:fixed;top:var(--chrome-h);bottom:var(--footer-h);width:28%;z-index:10;
+  display:flex;align-items:center;cursor:pointer;border:none;background:transparent;
+  opacity:0;transition:opacity .25s;
+}
+.zone:hover{opacity:1}
+.zone.prev{left:0;justify-content:flex-start;padding-left:26px}
+.zone.next{right:0;justify-content:flex-end;padding-right:26px}
+.zone .pad{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(2,18,36,.65);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  display:grid;place-items:center;
+}
+.zone svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.zone[disabled]{cursor:default}
+.zone[disabled] .pad{opacity:.25}
+
+/* ---------- FOOTER / PROGRESS ---------- */
+.footer{
+  position:fixed;left:0;right:0;bottom:0;height:var(--footer-h);z-index:20;
+  display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(2,18,36,.72);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.footer .hint{font-size:11.5px;color:rgba(255,255,255,.4);flex:none;letter-spacing:.04em}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue) var(--fill,0%),rgba(255,255,255,.14) var(--fill,0%));
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:none;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:grab;
+}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:none;cursor:grab}
+
+/* ---------- LOADING ---------- */
+.loader{
+  position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;
+  transition:opacity .4s;color:rgba(255,255,255,.7);
+}
+.loader.hide{opacity:0;pointer-events:none}
+.spin{
+  width:38px;height:38px;border-radius:50%;margin:0 auto 16px;
+  border:3px solid rgba(255,255,255,.15);border-top-color:var(--sky);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader .msg{font-size:14px}
+.loader .err a{color:var(--sky);text-decoration:underline}
+
+@media (max-width:640px){
+  .chrome{padding:0 14px}
+  .chrome .t .a{max-width:34vw}
+  .hint{display:none}
+  .zone{width:38%}
+  .chip span.lbl{display:none}
+  .chip{padding:9px 11px}
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <a class="left" href="anatomia.html" title="Voltar ao case">
+    <img class="mark" src="assets/logo-badge.png" alt="" />
+    <span class="t">
+      <span class="a">Bitcoin: revolução ou o maior esquema da história?</span>
+      <span class="b">Roteiro original · 33 páginas</span>
+    </span>
+  </a>
+  <div class="right">
+    <span class="pageno"><b id="cur">–</b> / <span id="tot">–</span></span>
+    <a class="chip" href="anatomia.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span class="lbl">Voltar ao case</span>
+    </a>
+    <a class="chip primary" href="assets/roteiro-webdoc.pdf" download="01_webdoc_roteiro.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round"></svg>
+      <span class="lbl">Baixar PDF</span>
+    </a>
+  </div>
+</header>
+
+<div class="loader" id="loader">
+  <div>
+    <div class="spin"></div>
+    <div class="msg" id="loadmsg">Abrindo o roteiro…</div>
+  </div>
+</div>
+
+<main class="stage" id="stage">
+  <div class="paper-wrap" id="paperWrap">
+    <canvas id="page"></canvas>
+  </div>
+</main>
+
+<button class="zone prev" id="prevBtn" aria-label="Página anterior">
+  <span class="pad"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</button>
+<button class="zone next" id="nextBtn" aria-label="Próxima página">
+  <span class="pad"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</button>
+
+<footer class="footer">
+  <span class="hint">← → para navegar</span>
+  <input type="range" id="scrub" min="1" max="33" value="1" step="1" aria-label="Ir para página" />
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+(async function(){
+  const loader = document.getElementById('loader');
+  const loadmsg = document.getElementById('loadmsg');
+  const canvas = document.getElementById('page');
+  const wrap = document.getElementById('paperWrap');
+  const cur = document.getElementById('cur');
+  const tot = document.getElementById('tot');
+  const scrub = document.getElementById('scrub');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  if(!window.pdfjsLib){
+    loadmsg.innerHTML = '<span class="err">Não foi possível carregar o leitor. <a href="assets/roteiro-webdoc.pdf" download>Baixe o PDF</a>.</span>';
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  let pdf = null;
+  let pageNum = parseInt(localStorage.getItem('roteiro_reader_page')||'1',10)||1;
+  let rendering = false, pending = null;
+
+  try{
+    pdf = await pdfjsLib.getDocument('assets/roteiro-webdoc.pdf').promise;
+  }catch(e){
+    loadmsg.innerHTML = '<span class="err">Não foi possível abrir o PDF aqui. <a href="assets/roteiro-webdoc.pdf" download>Baixe o arquivo</a>.</span>';
+    return;
+  }
+
+  const N = pdf.numPages;
+  tot.textContent = N;
+  scrub.max = N;
+  pageNum = Math.min(Math.max(pageNum,1),N);
+
+  async function render(n){
+    if(rendering){ pending = n; return; }
+    rendering = true;
+    const page = await pdf.getPage(n);
+    const chrome = 64, footer = 56, pad = 36;
+    const availH = innerHeight - chrome - footer - pad*2;
+    const availW = Math.min(innerWidth - pad*2, 980);
+    const base = page.getViewport({scale:1});
+    const scale = Math.min(availH/base.height, availW/base.width);
+    const dpr = Math.min(devicePixelRatio||1, 2.5);
+    const vp = page.getViewport({scale: scale*dpr});
+    canvas.width = vp.width; canvas.height = vp.height;
+    canvas.style.width = (vp.width/dpr)+'px';
+    canvas.style.height = (vp.height/dpr)+'px';
+    await page.render({canvasContext: canvas.getContext('2d'), viewport: vp, intent:'print'}).promise;
+    wrap.classList.add('show');
+    loader.classList.add('hide');
+    cur.textContent = n;
+    scrub.value = n;
+    scrub.style.setProperty('--fill', ((n-1)/(N-1)*100)+'%');
+    prevBtn.toggleAttribute('disabled', n<=1);
+    nextBtn.toggleAttribute('disabled', n>=N);
+    localStorage.setItem('roteiro_reader_page', String(n));
+    rendering = false;
+    if(pending!==null && pending!==n){ const p=pending; pending=null; render(p); }
+    else pending = null;
+  }
+
+  function go(n){
+    n = Math.min(Math.max(n,1),N);
+    if(n===pageNum && wrap.classList.contains('show')) return;
+    pageNum = n;
+    render(n);
+  }
+
+  prevBtn.addEventListener('click',()=>go(pageNum-1));
+  nextBtn.addEventListener('click',()=>go(pageNum+1));
+  scrub.addEventListener('input',()=>go(parseInt(scrub.value,10)));
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') { e.preventDefault(); go(pageNum+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(pageNum-1); }
+    else if(e.key==='Home'){ go(1); }
+    else if(e.key==='End'){ go(N); }
+  });
+  let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>render(pageNum),150);});
+
+  render(pageNum);
+})();
+</script>
+</body>
+</html>

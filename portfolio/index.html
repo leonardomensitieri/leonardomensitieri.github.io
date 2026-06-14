@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leonardo Mensitieri — Roteiro & Conteúdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   LEONARDO MENSITIERI — PORTFÓLIO
+   ------------------------------------------------------------
+   >>> EDITE SEUS VÍDEOS NO ARRAY "VIDEOS" LÁ EMBAIXO (no <script>)
+   Cada vídeo: { id: "ID_DO_YOUTUBE", views: NUMERO }
+   - id    -> o código depois de youtu.be/  (ex.: TD2jjan7Ye4)
+   - views -> número de visualizações (ex.: 124000). Deixe null
+              se ainda não souber. Ao preencher, a ordenação
+              "Mais vistos" reorganiza tudo automaticamente.
+   O título é buscado automaticamente do YouTube.
+   ============================================================ */
+
+:root{
+  --navy:#02162A;
+  --navy-2:#061f3a;
+  --blue:#0A4F95;
+  --blue-soft:#2c79c9;
+  --white:#FFFFFF;
+  --off:#F9F9F9;
+  --ink:#02162A;
+  --muted:#5b6b7d;
+  --line:rgba(2,22,42,.10);
+  --maxw:1240px;
+  --display:'Libre Baskerville',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--off);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;
+  transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+}
+.nav.scrolled{
+  background:rgba(249,249,249,.86);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+  padding:14px 32px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;letter-spacing:-.01em;color:#fff;transition:color .35s}
+.nav.scrolled .brand{color:var(--ink)}
+.brand .mark{
+  width:40px;height:40px;border-radius:10px;flex:none;
+  object-fit:contain;display:block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.22), 0 6px 18px rgba(0,0,0,.35);
+  transition:box-shadow .35s;
+}
+.nav.scrolled .brand .mark{box-shadow:0 0 0 1px rgba(2,22,42,.10), 0 4px 12px rgba(2,22,42,.16)}
+.brand .name{font-size:16px}
+.brand .name small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{
+  font-size:14px;font-weight:500;color:rgba(255,255,255,.82);
+  padding:9px 14px;border-radius:9px;transition:color .25s,background .25s;
+}
+.nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav.scrolled .nav-links a:hover{color:var(--ink);background:rgba(2,22,42,.05)}
+.nav-links a.cta{
+  background:var(--blue);color:#fff;font-weight:600;
+  box-shadow:0 6px 18px rgba(10,79,149,.35);
+}
+.nav-links a.cta:hover{background:var(--blue-soft);color:#fff}
+.nav.scrolled .nav-links a.cta{color:#fff}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(1200px 600px at 78% -10%, rgba(10,79,149,.45), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(10,79,149,.20), transparent 55%),
+    linear-gradient(180deg,#02162A 0%, #03182d 60%, #02162A 100%);
+  color:#fff;
+  padding:200px 0 130px;
+  overflow:hidden;
+}
+.hero::after{
+  /* faint film-frame ticks */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 64px);
+  mask-image:linear-gradient(180deg,transparent,black 30%,black 70%,transparent);
+  opacity:.5;
+}
+.hero .wrap{position:relative;z-index:2}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#9cc2ec;margin-bottom:26px;
+}
+.kicker::before{content:"";width:34px;height:1px;background:#9cc2ec;opacity:.7}
+.hero h1{
+  font-family:var(--display);font-weight:700;letter-spacing:-.015em;
+  font-size:clamp(42px,6.8vw,92px);line-height:1.02;
+  text-wrap:balance;
+}
+.hero h1 .alt{color:#7fb0e6;display:block;font-style:italic;font-weight:400}
+.hero .lead{
+  margin-top:30px;max-width:620px;
+  font-size:clamp(17px,2vw,21px);line-height:1.55;color:rgba(255,255,255,.74);
+  text-wrap:pretty;
+}
+.hero .lead b{color:#fff;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--body);font-weight:600;font-size:15px;
+  padding:15px 24px;border-radius:12px;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s ease, background .2s ease, border-color .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-primary:hover{background:#eaf2fb}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px}
+
+.hero-stats{
+  display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;
+  padding-top:34px;border-top:1px solid rgba(255,255,255,.14);
+}
+.hero-stats .stat .n{font-family:var(--display);font-weight:700;font-size:34px;letter-spacing:-.02em}
+.hero-stats .stat .l{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px;letter-spacing:.02em}
+
+/* ---------- SECTION HEADERS ---------- */
+.section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head .ey{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sec-head h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,3.6vw,42px);line-height:1.08}
+.sec-head p{color:var(--muted);max-width:440px;margin-top:14px;font-size:15.5px}
+
+/* ---------- SORT CONTROL ---------- */
+.controls{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px}
+.controls button{
+  font-family:var(--body);font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:9px 16px;border-radius:8px;border:none;background:transparent;cursor:pointer;transition:all .2s;
+}
+.controls button.active{background:var(--navy);color:#fff}
+.controls button:not(.active):hover{color:var(--ink);background:var(--off)}
+
+/* ---------- FEATURED ---------- */
+.featured-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.fcard{position:relative;border-radius:18px;overflow:hidden;background:var(--navy);cursor:pointer;display:block}
+.fcard .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.fcard.big .thumb{aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.fcard:hover .thumb img{transform:scale(1.05)}
+.thumb .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,12,24,0) 38%,rgba(2,12,24,.82) 100%)}
+.rank{
+  position:absolute;top:16px;left:16px;z-index:3;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(2,22,42,.62);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;font-family:var(--display);font-weight:700;font-size:13px;
+  padding:7px 13px;border-radius:999px;
+}
+.rank .hash{color:#7fb0e6}
+.case-ribbon{
+  position:absolute;top:16px;left:16px;z-index:3;
+  display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#0A4F95,#2c79c9);
+  color:#fff;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.04em;
+  padding:8px 14px 8px 11px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(10,79,149,.5);
+  border:1px solid rgba(255,255,255,.25);
+}
+.case-ribbon svg{width:15px;height:15px;fill:#ffd36b;flex:none}
+.fcard.is-case{box-shadow:0 0 0 2px rgba(127,176,230,.55), 0 24px 60px -18px rgba(10,79,149,.7)}
+.play{
+  position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;opacity:0;transition:opacity .3s,transform .3s;
+}
+.fcard:hover .play,.vcard:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.fcard .meta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:24px}
+.fcard .meta h3{font-family:var(--display);font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.18;text-wrap:balance}
+.fcard.big .meta h3{font-size:clamp(20px,2.4vw,30px)}
+.fcard:not(.big) .meta h3{font-size:18px}
+.fcard .meta .row{display:flex;align-items:center;gap:14px;margin-top:12px;color:rgba(255,255,255,.78);font-size:13.5px;font-weight:500}
+.fcard .meta .row .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.side-stack{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+
+/* ---------- BACKSTAGE FEATURE ---------- */
+.backstage{
+  margin-top:0;grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;
+  background:
+    radial-gradient(700px 320px at 85% -20%, rgba(10,79,149,.5), transparent 65%),
+    radial-gradient(500px 280px at 0% 120%, rgba(10,79,149,.25), transparent 60%),
+    var(--navy);
+  color:#fff;border-radius:20px;padding:52px 56px;
+  position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;
+}
+.backstage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 64px);
+  mask-image:linear-gradient(180deg,transparent,black 35%,black 65%,transparent);
+}
+.backstage:hover{transform:translateY(-4px);box-shadow:0 26px 60px -18px rgba(2,22,42,.55)}
+.bs-body{position:relative;display:grid;gap:16px;justify-items:start}
+.bs-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ffd36b}
+.bs-kicker svg{width:14px;height:14px;fill:#ffd36b;flex:none}
+.bs-title{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,42px);letter-spacing:-.012em;line-height:1.08;text-wrap:balance}
+.bs-title em{font-style:italic;font-weight:400;color:#7fb0e6}
+.bs-sub{font-size:15px;line-height:1.6;color:rgba(255,255,255,.7);max-width:460px;text-wrap:pretty}
+.bs-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:4px}
+.bs-stats span{font-size:13px;color:rgba(255,255,255,.62)}
+.bs-stats b{display:block;font-family:var(--display);font-weight:700;font-size:21px;color:#fff;margin-bottom:2px}
+.bs-cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:8px;
+  font-weight:600;font-size:15px;color:var(--navy);
+  background:#fff;padding:14px 24px;border-radius:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);transition:background .2s;
+}
+.backstage:hover .bs-cta{background:#eaf2fb}
+.bs-cta svg{width:17px;height:17px}
+.bs-page{
+  position:relative;background:#fff;border-radius:6px;color:#1c2b3a;
+  font-family:'Courier Prime','Courier New',monospace;font-size:12.5px;line-height:1.55;
+  padding:34px 36px;transform:rotate(1.6deg);
+  box-shadow:0 24px 60px -16px rgba(0,0,0,.5);
+}
+.bs-page::before{content:"2.";position:absolute;top:12px;right:18px;font-size:11px;color:#9aa7b4}
+.bs-page .sl{font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.bs-page .ac{margin:8px 0}
+.bs-page .ch{text-align:center;font-weight:700;text-transform:uppercase;margin-top:12px}
+.bs-page .dl{max-width:250px;margin:2px auto;padding-left:22px}
+.bs-page .sup{margin-top:12px;font-weight:700}
+@media (max-width:900px){
+  .backstage{grid-template-columns:1fr;padding:38px 30px}
+  .bs-page{display:none}
+}
+/* --- bastidores grid + cards irmãos --- */
+.bs-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.bs-card{
+  position:relative;overflow:hidden;border-radius:18px;padding:30px 32px;
+  background:var(--navy);color:#fff;
+  display:grid;gap:10px;align-content:start;justify-items:start;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.bs-card:hover{transform:translateY(-4px);box-shadow:0 22px 50px -16px rgba(2,22,42,.55)}
+.bs-card .deco{position:absolute;right:-10px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.9}
+.bs-card .ck{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9cc2ec}
+.bs-card .ct{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.01em;line-height:1.15;text-wrap:balance;position:relative;max-width:75%}
+.bs-card .ct em{font-style:italic;font-weight:400;color:#7fb0e6}
+.bs-card .cs{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.55;max-width:72%;position:relative}
+.bs-card .cc{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;font-size:14px;color:#7fb0e6;position:relative}
+.bs-card .cc svg{width:15px;height:15px;transition:transform .25s}
+.bs-card:hover .cc{color:#fff}
+.bs-card:hover .cc svg{transform:translateX(4px)}
+.bs-card .pg33{
+  position:absolute;right:22px;top:50%;transform:translateY(-50%) rotate(3deg);
+  width:96px;height:122px;background:#fff;border-radius:4px;pointer-events:none;
+  box-shadow:0 14px 34px -8px rgba(0,0,0,.5);
+  display:grid;place-items:center;
+}
+.bs-card .pg33 b{font-family:'Courier Prime',monospace;font-weight:700;font-size:30px;color:var(--navy);line-height:1}
+.bs-card .pg33 small{font-family:'Courier Prime',monospace;font-size:10px;color:#5b6b7d;letter-spacing:.06em;margin-top:4px}
+.bs-card .pg33 .inner{display:grid;justify-items:center}
+@media (max-width:760px){
+  .bs-grid{grid-template-columns:1fr}
+  .bs-card .ct,.bs-card .cs{max-width:100%}
+  .bs-card .deco,.bs-card .pg33{display:none}
+}
+
+/* ---------- LIBRARY GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.vcard{cursor:pointer;display:block}
+.vcard .thumb{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--navy);box-shadow:0 1px 0 var(--line)}
+.vcard .vbody{padding:16px 2px 0}
+.vcard h3{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.28;color:var(--ink);text-wrap:pretty;transition:color .2s}
+.vcard:hover h3{color:var(--blue)}
+.vcard .row{display:flex;align-items:center;gap:11px;margin-top:11px;color:var(--muted);font-size:13.5px;font-weight:500}
+.vcard .row .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.vcard .views{color:var(--ink);font-weight:600}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:rgba(10,79,149,.09);padding:4px 9px;border-radius:6px}
+
+/* ---------- ABOUT ---------- */
+.about{background:var(--navy);color:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about .ey{color:#7fb0e6}
+.about h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:22px;text-wrap:balance}
+.about p{color:rgba(255,255,255,.72);font-size:16.5px;line-height:1.65;margin-bottom:18px;max-width:520px}
+.about p b{color:#fff;font-weight:600}
+.pillars{display:grid;gap:18px}
+.pillar{display:flex;gap:18px;padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.pillar:hover{border-color:rgba(127,176,230,.5);background:rgba(255,255,255,.05)}
+.pillar .ic{width:46px;height:46px;flex:none;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+.pillar .ic svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.7}
+.pillar h4{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:6px}
+.pillar p{font-size:14.5px;color:rgba(255,255,255,.66);margin:0;line-height:1.55}
+
+/* ---------- CONTACT / FOOTER ---------- */
+.contact{padding:110px 0 60px;text-align:center}
+.contact .ey{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.contact h2{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(34px,5.4vw,68px);line-height:1.04;margin-bottom:30px;text-wrap:balance}
+.contact .sub{color:var(--muted);font-size:18px;max-width:520px;margin:0 auto 40px}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--navy-2)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--navy)}
+footer{border-top:1px solid var(--line);margin-top:90px;padding:34px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+footer .brand .name{color:var(--ink)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .about .wrap{grid-template-columns:1fr;gap:40px}
+  .featured-grid{grid-template-columns:1fr}
+  .side-stack{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .nav{padding:14px 20px}
+  .nav-links a:not(.cta){display:none}
+  .hero{padding:150px 0 90px}
+  .hero-stats{gap:30px}
+  .grid{grid-template-columns:1fr}
+  .side-stack{grid-template-columns:1fr}
+  .section{padding:70px 0}
+  .sec-head{align-items:flex-start}
+}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <img class="mark" src="assets/logo-badge.png" alt="Logo Leonardo Mensitieri" />
+    <span class="name">Leonardo Mensitieri<small>Tecnologia &amp; Investimentos</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="https://www.youtube.com/@LeonardoMensitieri" target="_blank" rel="noopener" class="cta">Ver canal</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Roteiro &amp; Estratégia de Conteúdo</span>
+    <h1>A história<br><span class="alt">vem do roteiro.</span></h1>
+    <p class="lead">Sou <b>Leonardo Mensitieri</b>. Escrevo os roteiros, <b>edito e dirijo</b> os vídeos do meu canal — investimentos, tecnologia e mercado. Roteiros pensados para <b>prender e converter</b>: cada escolha de narrativa, ritmo e imagem nasce de uma decisão de roteiro.</p>
+    <div class="hero-actions">
+      <a href="#trabalhos" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ver os trabalhos
+      </a>
+      <a href="https://www.youtube.com/@LeonardoMensitieri" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+        @LeonardoMensitieri
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="n" id="stat-count">—</div><div class="l">Produções</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Roteiro próprio</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Edição &amp; direção</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="trabalhos">
+    <div class="wrap">
+      <div class="sec-head fade">
+        <div>
+          <div class="ey">Destaques</div>
+          <h2>Os trabalhos em evidência</h2>
+          <p>Produções selecionadas — do roteiro à edição, assinadas por mim.</p>
+        </div>
+        <div class="controls" id="controls">
+          <button data-sort="default" class="active">Ordem do canal</button>
+          <button data-sort="views">Mais vistos</button>
+        </div>
+      </div>
+      <div class="featured-grid fade" id="featured"></div>
+      <div class="bs-grid fade">
+      <a class="backstage" href="anatomia.html">
+        <div class="bs-body">
+          <span class="bs-kicker"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.3L17.5 20 12 16.5 6.5 20 8 13.3 3 9l6.4-.7L12 2z"></path></svg>Bastidores do case principal</span>
+          <span class="bs-title">Anatomia de <em>um roteiro.</em></span>
+          <span class="bs-sub">As 33 páginas em formato de cinema por trás do vídeo mais visto do canal — a estrutura em 9 blocos, as decisões de copy e a direção de edição, take a take.</span>
+          <span class="bs-stats">
+            <span><b>33</b> páginas</span>
+            <span><b>9</b> blocos narrativos</span>
+            <span><b>Take a take</b> dirigido</span>
+          </span>
+          <span class="bs-cta">Explorar o processo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </div>
+        <span class="bs-page" aria-hidden="true">
+          <span class="sl" style="display:block">MONTAGEM - ABERTURA / VÍDEOS DE ARQUIVO</span>
+          <span class="ac" style="display:block">ESCURIDÃO. Uma música de tensão nasce baixa e cresce, sustentada sob toda a sequência.</span>
+          <span class="ch" style="display:block">NARRADOR (V.O.)</span>
+          <span class="dl" style="display:block">...uma revolução para a internet... ou o maior esquema de pirâmide na história da humanidade.</span>
+          <span class="sup" style="display:block">SUPER: "Por quê?"</span>
+        </span>
+      </a>
+      <a class="bs-card" href="arquitetura.html">
+        <svg class="deco" width="170" height="150" viewBox="0 0 170 150" fill="none" aria-hidden="true">
+          <path d="M30 110 C 50 70, 70 95, 90 55 S 130 80, 150 38" stroke="rgba(127,176,230,.55)" stroke-width="1.6"></path>
+          <path d="M40 30 C 70 60, 100 50, 132 96" stroke="rgba(255,211,107,.45)" stroke-width="1.2" stroke-dasharray="4 4"></path>
+          <path d="M30 110 C 60 130, 110 120, 150 38" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 5"></path>
+          <circle cx="30" cy="110" r="7" fill="#0A4F95" stroke="#7fb0e6" stroke-width="1.5"></circle>
+          <circle cx="90" cy="55" r="9" fill="#0A4F95" stroke="#7fb0e6" stroke-width="1.5"></circle>
+          <circle cx="150" cy="38" r="7" fill="#ffd36b" stroke="#fff" stroke-width="1"></circle>
+          <circle cx="40" cy="30" r="5" fill="rgba(255,255,255,.85)"></circle>
+          <circle cx="132" cy="96" r="5" fill="rgba(255,255,255,.6)"></circle>
+        </svg>
+        <span class="ck">Artefato interativo</span>
+        <span class="ct">O mapa <em>do roteiro.</em></span>
+        <span class="cs">O big picture: fontes, espinha narrativa desenhada pela tensão, loops de retenção e saídas — tudo conectado.</span>
+        <span class="cc">Explorar o mapa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </a>
+      <a class="bs-card" href="roteiro.html">
+        <span class="pg33" aria-hidden="true"><span class="inner"><b>33</b><small>páginas</small></span></span>
+        <span class="ck">Leitura imersiva</span>
+        <span class="ct">O roteiro <em>completo.</em></span>
+        <span class="cs">As 33 páginas originais, em formato de cinema, página a página direto no navegador — do fade in ao fim.</span>
+        <span class="cc">Abrir o leitor
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head fade">
+        <div>
+          <div class="ey">Biblioteca</div>
+          <h2>Todos os vídeos</h2>
+        </div>
+      </div>
+      <div class="grid fade" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section about" id="sobre">
+    <div class="wrap">
+      <div class="fade">
+        <div class="ey" style="font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px">Sobre o trabalho</div>
+        <h2>Tudo começa no roteiro.</h2>
+        <p>Não terceirizo a narrativa. <b>Cada roteiro é escrito por mim</b> — da pesquisa ao argumento, da primeira linha ao gancho final. Também <b>edito os vídeos</b>; e quando não estou no corte, dirijo a edição de perto: o que entra na tela existe porque o roteiro pediu.</p>
+        <p>São histórias sobre <b>investimentos, mercado e tecnologia</b> escritas para prender do início ao fim — e levar o espectador à ação.</p>
+      </div>
+      <div class="pillars fade">
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5V6a2 2 0 0 1 2-2h11l3 3v12.5M4 19.5h16M9 8h6M9 12h6M9 16h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Roteiro autoral</h4><p>Pesquisa, argumento e estrutura narrativa escritos integralmente por mim.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-3 9 3-9 3-9-3zM7 11v5c0 1.1 2.2 2 5 2s5-.9 5-2v-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Copy de conversão</h4><p>Roteiros com light copy: ganchos, retenção e chamadas que levam à ação.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <div><h4>Edição &amp; direção</h4><p>Edito os próprios vídeos — e quando a edição é de outra mão, dirijo cada decisão de corte.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="fade">
+        <div class="ey">Vamos conversar</div>
+        <h2>Gostou do trabalho?</h2>
+        <p class="sub">Disponível para projetos de roteiro, edição e conteúdo. Fale comigo pelo canal ou pelas redes.</p>
+        <div class="contact-actions">
+          <a href="https://www.youtube.com/@LeonardoMensitieri" target="_blank" rel="noopener" class="btn btn-dark">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+            Inscrever-se no canal
+          </a>
+          <a href="#top" class="btn btn-outline">Voltar ao topo</a>
+        </div>
+      </div>
+      <footer>
+        <a href="#top" class="brand" style="gap:10px">
+          <img class="mark" src="assets/logo-badge.png" alt="" style="width:32px;height:32px" />
+          <span class="name" style="font-size:15px">Leonardo Mensitieri</span>
+        </a>
+        <span>© <span id="year"></span> · Roteiro, edição &amp; direção por Leonardo Mensitieri</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   >>>>>>  SEUS VÍDEOS  <<<<<<
+   Edite a lista abaixo. Para cada vídeo:
+     id    : o código depois de youtu.be/  (ex.: TD2jjan7Ye4)
+     views : número de visualizações (ex.: 124000) — ou null
+     title : (opcional) force um título; senão é buscado do YouTube
+     tag   : (opcional) etiqueta curta (ex.: "Documentário")
+   ============================================================ */
+const VIDEOS = [
+  { id:"TD2jjan7Ye4", views:null, tag:"Roteiro & Direção", pinned:true, badge:"Case principal" },
+  { id:"gWuDPJC0N28", views:null },
+  { id:"3frZrZ6cep0", views:null },
+  { id:"FI2-Oc20_9M", views:null },
+  { id:"s47sIasPaEY", views:null },
+  { id:"FQ6LjxSqPJU", views:null },
+];
+
+/* ---------- helpers ---------- */
+const watchUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const thumbUrl = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const thumbFallback = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+function fmtViews(v){
+  if(v==null) return null;
+  if(v>=1e6) return (v/1e6).toFixed(v>=1e7?0:1).replace('.',',')+' mi';
+  if(v>=1e3) return (v/1e3).toFixed(v>=1e5?0:0).replace('.',',')+' mil';
+  return String(v);
+}
+function imgTag(id){
+  return `<img src="${thumbUrl(id)}" alt="" loading="lazy"
+    onerror="this.onerror=null;this.src='${thumbFallback(id)}'">`;
+}
+const playSVG = `<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`;
+
+let titles = {}; // id -> fetched title
+let currentSort = "default";
+
+function ordered(){
+  const list = VIDEOS.map((v,i)=>({...v,_i:i}));
+  if(currentSort==="views"){
+    list.sort((a,b)=>{
+      const av=a.views==null?-1:a.views, bv=b.views==null?-1:b.views;
+      if(av!==bv) return bv-av;
+      return a._i-b._i;
+    });
+  }
+  // sempre fixa os vídeos com pinned:true no início (case principal)
+  list.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+  return list;
+}
+function titleOf(v){ return v.title || titles[v.id] || "Carregando título…"; }
+
+function render(){
+  const list = ordered();
+  const feat = list.slice(0,3);
+  const rest = list.slice(3);
+  const showRank = currentSort==="views";
+
+  // featured
+  const fc = document.getElementById('featured');
+  const f0 = feat[0];
+  let html = "";
+  if(f0){
+    html += `<a class="fcard big${f0.pinned?' is-case':''}" href="${watchUrl(f0.id)}" target="_blank" rel="noopener">
+      <div class="thumb">${imgTag(f0.id)}<div class="grad"></div>${playSVG}
+        ${f0.pinned?`<div class="case-ribbon"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.3L17.5 20 12 16.5 6.5 20 8 13.3 3 9l6.4-.7L12 2z"/></svg>${f0.badge||'Case principal'}</div>`
+          :(showRank?`<div class="rank"><span class="hash">#</span>1 mais visto</div>`:``)}
+      </div>
+      <div class="meta"><h3>${titleOf(f0)}</h3>
+        <div class="row">${metaRow(f0)}</div>
+      </div>
+    </a>`;
+  }
+  html += `<div class="side-stack">`;
+  feat.slice(1,3).forEach((v,idx)=>{
+    html += `<a class="fcard" href="${watchUrl(v.id)}" target="_blank" rel="noopener">
+      <div class="thumb">${imgTag(v.id)}<div class="grad"></div>${playSVG}
+        ${showRank?`<div class="rank"><span class="hash">#</span>${idx+2}</div>`:``}
+      </div>
+      <div class="meta"><h3>${titleOf(v)}</h3>
+        <div class="row">${metaRow(v)}</div>
+      </div>
+    </a>`;
+  });
+  html += `</div>`;
+  fc.innerHTML = html;
+
+  // grid
+  const g = document.getElementById('grid');
+  g.innerHTML = rest.map(v=>`
+    <a class="vcard" href="${watchUrl(v.id)}" target="_blank" rel="noopener">
+      <div class="thumb" style="position:relative">${imgTag(v.id)}${playSVG}</div>
+      <div class="vbody">
+        <h3>${titleOf(v)}</h3>
+        <div class="row">${metaRowDark(v)}</div>
+      </div>
+    </a>`).join("");
+}
+
+function metaRow(v){
+  const views = fmtViews(v.views);
+  const tag = v.tag?`<span style="color:#9cc2ec;font-weight:600">${v.tag}</span>`:'';
+  const parts = [];
+  if(views) parts.push(`<span>${views} visualizações</span>`);
+  parts.push(`<span>Assistir no YouTube ↗</span>`);
+  let s = parts.join('<span class="dot"></span>');
+  if(tag) s = tag + (parts.length?'<span class="dot"></span>'+s:'');
+  return s;
+}
+function metaRowDark(v){
+  const views = fmtViews(v.views);
+  const out = [];
+  if(v.tag) out.push(`<span class="tag">${v.tag}</span>`);
+  if(views) out.push(`<span class="views">${views} views</span>`);
+  out.push(`<span>YouTube ↗</span>`);
+  // join with dots only between text spans (not the tag)
+  if(v.tag){
+    const tag = out.shift();
+    return tag + '<span class="dot"></span>' + out.join('<span class="dot"></span>');
+  }
+  return out.join('<span class="dot"></span>');
+}
+
+/* ---------- fetch titles via noembed (CORS-friendly) ---------- */
+async function loadTitles(){
+  await Promise.all(VIDEOS.map(async v=>{
+    if(v.title){ titles[v.id]=v.title; return; }
+    try{
+      const r = await fetch(`https://noembed.com/embed?url=https://youtu.be/${v.id}`);
+      const j = await r.json();
+      if(j && j.title) titles[v.id]=j.title;
+    }catch(e){ /* offline / blocked — keep fallback */ }
+  }));
+  render();
+}
+
+/* ---------- sort buttons ---------- */
+document.getElementById('controls').addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#controls button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  currentSort = b.dataset.sort;
+  render();
+});
+
+/* ---------- nav + reveal + misc ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+document.getElementById('stat-count').textContent = String(VIDEOS.length).padStart(2,'0');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((es)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+render();        // first paint with fallback titles
+loadTitles();    // then fill real titles
+</script>
+</body>
+</html>
